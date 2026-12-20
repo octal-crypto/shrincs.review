@@ -22,7 +22,6 @@ claimed_severity: "low"
 severity_argument: "Rated low under policy/severity.yaml because p521_scalar_add handles secret signing nonces and keys under a constant-time guarantee, and clang 32-bit builds leak five secret borrow bits via conditional branches and cycle-count variations. Impact is bounded to specific 32-bit targets lacking conditional-select instructions when built with clang rather than gcc."
 claim: "In p521/src/scalar_impl.h:59-70, the non-native-128 implementation of p521_u64_subb extracts borrows via lo>>63 (line 66) and hi>>63 (line 68), which p521_sc_gte_n (lines 73-81) and p521_sc_csub_n (lines 90-102) invoke from p521_scalar_add (lines 252-266). When compiled with clang 19.1.7 at -O1/-O2/-O3/-Os for Thumb-1/Cortex-M0 or 32-bit PowerPC without isel, these borrow extractions lower to secret-dependent compare-and-branch instructions. Because p521_scalar_add is reachable with secret nonces and keys from p521/src/ecmult_gen_impl.h:61-62 and p521/src/modules/schnorrsig/main_impl.h:57-67, the function is not branchless across the supported build matrix."
 targets:
-  - "GRV-078556"
   - "IMP-ext-libsecp521r1"
 assumptions:
   - "Verified statically against pinned repository source files and exact arithmetic; no upstream code was compiled or executed."
@@ -60,8 +59,8 @@ links:
   - type: "about"
     target: "IMP-ext-libsecp521r1"
   - type: "cites"
-    target: "GRV-078556"
-    note: "Cross-check correcting technical discrepancy in GRV-078556."
+    target: "FND-106428"
+    note: "Extends prior IMP-ext-libsecp521r1 analysis with 32-bit clang branch lowering on p521_u64_subb."
 follow_ups: []
 ---
 

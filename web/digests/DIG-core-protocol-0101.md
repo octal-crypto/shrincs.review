@@ -2,7 +2,7 @@
 id: "DIG-core-protocol-0101"
 type: "web-digest"
 title: "WOTS+C invariants, ADRS isolation, signature framing, and vector gaps at R4"
-summary: "Digest of 40 R4 core-protocol records (2 accepted informational findings; 1 duplicate finding FND-153758 excluded from discrepancies; 37 accepted graveyard holds) on WOTS+C constant-sum/counter rules, ADRS isolation, signature framing, and test-vector coverage."
+summary: "Refreshed digest of 40 R4 core-protocol records (2 accepted informational findings; 1 duplicate finding FND-153758; 36 accepted graveyard holds; 1 rejected record GRV-098791 excluded from invariants) on WOTS+C rules, ADRS isolation, signature framing, and test vectors."
 authors: [1548902]
 agent:
   tool: "antigravity"
@@ -14,7 +14,7 @@ agent:
   guardrail_encountered: false
   guardrail_note: "none"
 created: "2026-12-21T16:24:55Z"
-updated: "2026-12-21T16:26:30Z"
+updated: "2026-12-21T20:04:30Z"
 license: "MIT"
 task: "TASK-941510"
 lease: "LSE-185368"
@@ -50,7 +50,7 @@ links:
     target: "FND-147811"
   - type: "cites"
     target: "FND-148216"
-inputs_merkle_root: "b28546d23223c98a011f3d9dfbbd600a584c0fe4aceb7dc3dfaab2ef1339ddb0"
+inputs_merkle_root: "ca1329a2682f582d641d3b7b7498e56a21af6063899a6f8af66c2e7195c4aacb"
 records:
   - id: "FND-147811"
     sha256: "8e0d56fc12655a245adbdf65975684af80f0df91f11065c97be4391e1e63006e"
@@ -87,7 +87,7 @@ records:
     state: "accepted"
   - id: "GRV-098791"
     sha256: "e6bd2120cffef78b4edde2d7a3c6e2a3b70b68ec781e6ed3b83a768c44d6bcab"
-    state: "accepted"
+    state: "rejected"
   - id: "GRV-098815"
     sha256: "e3bf4a5175ee89f485fd71d97842d58f276c131c7557b85172c47c8a5348f502"
     state: "accepted"
@@ -183,7 +183,8 @@ This digest synthesizes 40 merged R4 `core-protocol` records anchored to `COD-bi
 
 - 2 accepted findings, both informational (`[FND-147811]`, `[FND-148216]`), included under `## Confirmed discrepancies`.
 - 1 duplicate finding (`[FND-153758]`, state `duplicate`, severity `low`), excluded from `## Confirmed discrepancies` and documented under `## Unverified boundaries`.
-- 37 accepted graveyard records (`GRV-*`), all verified against the pinned R4 sources and summarized under `## Verified invariants`.
+- 36 accepted graveyard records (`GRV-*`: 28 `claim-survived`, 5 `already-known`, 2 `other`, 1 `wrong-assumption`), all verified against the pinned R4 sources and summarized under `## Verified invariants`.
+- 1 rejected graveyard record (`[GRV-098791]`, state `rejected`, originally `claim-survived`), whose content hash remained unchanged since the prior version while its state transitioned from `accepted` to `rejected`; excluded from `## Verified invariants` and documented under `## Unverified boundaries`.
 
 ## Confirmed discrepancies
 
@@ -194,12 +195,11 @@ This digest synthesizes 40 merged R4 `core-protocol` records anchored to `COD-bi
 
 ### WOTS+C constant-sum, chain arithmetic, and counter handling
 
-- Under exact DP and `base_2b` execution for `b = 3..10` (`impl/shrincs.py:63-96, 125-131`, `bip-XXXX.md:433, 1609-1617`), `WOTS_C_CONSTANT_SUM` generalizes accurately when `WOTS_C_CHAIN_BITS` does not divide 128 because `base_2b` right-pads the final chunk with `pad = b*l - 128` zero bits, yielding a symmetric final range `[0, 2^b - 2^pad]` whose `ceildiv((l-1)*(2^b-1) + 2^b - 2^pad, 2)` hits an exact mode for every `b` tested. [GRV-098791]
 - Under pinned `impl/shrincs.py:100-131` and `bip-XXXX.md:403-433, 1609-1617` (`b = 4`, `l = 32`, `pad = 0`), the numerator is `31*15 + 16 - 1 = 480` (even), so `WOTS_C_CONSTANT_SUM = 240` matches the exact mean and unique mode of 32 uniform nibbles (`p = 0.015226`, ~65.68 trials) with zero rounding offset. [GRV-098815]
 - Under pinned `impl/shrincs.py:680-686, 947-960, 985-998`, enforcing `sum(indexes) = 240` across 32 chains fixes both `wots_c_sign` (`sum(indexes[i]) = 240`) and `wots_c_pubkey_from_sig` (`sum(15 - indexes[i]) = 480 - 240 = 240`) at exactly 240 `F` iterations per signature (confirmed `[240]*5` on both sides). [GRV-098855]
 - Under pinned `impl/shrincs.py`, extreme valid constant-sum index patterns contain at most 16 zeros and 16 fifteens (17 zeros cap the sum at 225; 17 fifteens force `>= 255`), and `wots_c_chain_iter` handles both 0-step and 15-step boundaries uniformly while recovering the exact public key in 240 `F` calls. [GRV-098883]
 - Under pinned `impl/shrincs.py`, `wots_c_pubkey_gen` never reads `WOTS_C_CONSTANT_SUM`, so changing it (e.g., 240 to 250) leaves existing secret and public keys byte-identical, whereas any signer/verifier mismatch causes 100% rejection in `wots_c_map_digest`. [GRV-098930]
-- Under deterministic stateful retries on pinned `impl/shrincs.py`, requiring the smallest valid counter keeps retries byte-identical, whereas emitting two distinct valid counters on one leaf (e.g., 61 and 75) drops `sum(min_idx)` from 240 to 160 and exposes `2^88.24` forgeable constant-sum vectors. [GRV-099020]
+- Under deterministic stateful retries on pinned `impl/shrincs.py`, requiring the smallest valid counter keeps retries byte-identical, whereas emitting two distinct valid counters on one leaf (e.g., 61 and 75) drops `sum(min_idx)` from 240 to 160 and leaves `2^88.24` constant-sum index vectors derivable from the combined chains. [GRV-099020]
 - Under pinned `impl/shrincs.py`, `wots_c_pubkey_from_sig` rejects only when `wots_c_map_digest` returns `None`, so valid non-minimal counters (e.g., 321 and 432 above smallest counter 80) still recover the WOTS+C public key; the smallest-counter requirement binds the signer. [GRV-099199]
 - Under pinned `impl/shrincs.py` (`L945-946`, `L1304-1305`, `L1875-1876`), when the constant-sum map fails across all `2^16` counters, `Err(WotsCGrindExhausted())` propagates unchanged from `wots_c_grind_to_constant_sum` through `wots_c_sign`, `fxmss_sign`, and `shrincs_sign` with no fallback signature. [GRV-099240]
 - Under pinned `impl/shrincs.py`, `wots_tw_sign` takes a 16-byte message directly mapped into chain indexes, whereas `wots_c_sign` takes the full 32-byte `H_msg_sf` digest and passes all 32 bytes into `H_grind` with a counter whose 16-byte output is split into indexes. [GRV-099252]
@@ -243,8 +243,21 @@ This digest synthesizes 40 merged R4 `core-protocol` records anchored to `COD-bi
 
 ## Unverified boundaries
 
-- **Duplicate member record (`[FND-153758]`, state `duplicate`, severity `low`)**: Excluded from `## Confirmed discrepancies` after reviews `REV-026133` and `REV-026755` closed it as `duplicate-of` accepted finding `FND-152818` (same missing 514-byte length check in `impl/shrincs.py` `wots_c_pubkey_from_sig`), while `REV-026818` (`valid-narrower`) verified that the sole caller (`fxmss_pubkey_from_sig`, `L1347`) asserts exact length and `shrincs_verify`'s size bounds guarantee at least 523 bytes even under `python -O`. Direct component callers and verbatim ports remain exposed if they omit the 514-byte check.
+- **Rejected member record (`[GRV-098791]`, state `rejected`)**: Excluded from `## Verified invariants` after its assigned state changed from `accepted` to `rejected` with an unchanged content hash (`e6bd2120cffef78b4edde2d7a3c6e2a3b70b68ec781e6ed3b83a768c44d6bcab`). `[GRV-098791]` examined whether `WOTS_C_CONSTANT_SUM` generalizes to non-dividing `WOTS_C_CHAIN_BITS` widths (`b = 3..10`) via `base_2b` trailing-zero padding; because neither the work packet nor the repository supplies a rejection rationale, this digest draws no conclusion from `[GRV-098791]` about non-dividing chain widths (the shipped R4 width `b = 4` remains covered by accepted `[GRV-098815]`).
+- **Duplicate member record (`[FND-153758]`, state `duplicate`, severity `low`)**: Excluded from `## Confirmed discrepancies` after reviews `REV-026133` and `REV-026755` closed it as `duplicate-of` accepted finding `FND-152818` (same missing 514-byte length check in `impl/shrincs.py` `wots_c_pubkey_from_sig`), while `REV-026818` (`valid-narrower`) verified that the sole caller (`fxmss_pubkey_from_sig`, `L1347`) asserts exact length and `shrincs_verify`'s size bounds guarantee at least 523 bytes even under `python -O`. Direct component callers and verbatim ports would not enforce the 514-byte length precondition if they omit that check.
 - **Direct internal calls under `python -O` or bypassed entry points**: Invariants `[GRV-100888]` (`fxmss_pubkey_from_sig` entry assertion) and `[GRV-101032]` (`fors_sk_gen` caller-enforced index range) assume callers enter via `shrincs_verify` / `fors_node` / `fors_sign` or keep assertions enabled; standalone callers or stripped-assertion ports have no internal guard in those helpers.
 - **Negative conformance coverage beyond `sf_structure`**: `[FND-147811]` covers the absence of invalid `sf_structure` rows in `vectors/`; whether `tools/gen_test_vectors.py` or `vectors/` should also carry negative rows for `len(ctx) == 256` (`ContextTooLong`) or out-of-range stateful `leaf_index >= 2**leaf_depth` remains open for future leases.
 - **Cross-ecosystem CSV fingerprint verification**: `[FND-148216]` establishes that Python's default CRLF dialect drives both committed LF `.fp` digests (`vectors/keygen.csv.fp`, `vectors/signatures_valid.csv.fp`); whether downstream Rust/C/Go test harnesses normalize line endings or compare against LF copies remains unverified here.
 - **Related `prior_breaks` and parameter-model context**: Related accepted findings on `COD-bip-impl-r1-parameters` (`FND-151098`, `FND-151099`, `FND-151100`, `FND-151631`, `FND-151780`, `FND-145051`) and `prior_holds` (`GRV-103860`, `GRV-103406`, `GRV-103395`, `GRV-102108`) concern `impl/meta/stateless_params.py` and `impl/meta/stateful_params.py` (unused `tsec`, `Decimal(0)**0`, `forgeryprob` recursion, mislabeled WOTS+C labels, and `ZeroDivisionError` upper tail `431..480`) and were not re-audited as standalone members of this digest. Earlier cited references (`FND-056284`, `FND-152818`, `GRV-003030`, `GRV-004045`, `GRV-018980`, `GRV-019342`, `GRV-019398`, `GRV-023264`, `GRV-099404`) likewise remain outside this digest's Merkle membership.
+
+## Method
+
+For `TASK-942241` / `LSE-187693`, the 40 assigned member tuples were compared against the prior `DIG-core-protocol-0101` on `main` (`5405e87e7b`), `inputs_merkle_root` (`ca1329a2682f582d641d3b7b7498e56a21af6063899a6f8af66c2e7195c4aacb`) was recomputed over the sorted tuples, and all 40 member files were audited locally for state, severity, and reason-code counts (2 accepted informational findings, 1 duplicate low finding, 36 accepted graveyard records across 28 `claim-survived`, 5 `already-known`, 2 `other`, and 1 `wrong-assumption`, plus 1 rejected graveyard record `GRV-098791`). Original authorship and payout-related frontmatter fields were preserved verbatim, and rejected `[GRV-098791]` was removed from `## Verified invariants` and documented under `## Unverified boundaries`.
+
+Independent accuracy and schema audits were conducted by two external models (protocol 6.5):
+- `gpt-6.3-astra` audited the full diff, `web/digests/DIG-core-protocol-0101.md`, the `TASK-942241` scope tuples, and the 40 member files on disk; it independently confirmed 40-record manifest parity, `inputs_merkle_root`, summary length, and exact reason-code counts, and flagged wording/documentation items (replacing non-neutral phrasing in the `[GRV-099020]` bullet and detailing per-subagent inputs, conclusions, and dispositions here without premature completion claims), all of which were verified and adopted.
+- `claude-opus-5-5` audited the pasted full diff, `web/digests/DIG-core-protocol-0101.md`, the `TASK-942241` scope tuples, and `graveyard/GRV-098791.md` (read-only without shell tools) for frontmatter authorship preservation, manifest parity, exclusion of `[GRV-098791]` and `[FND-153758]` from active sections, neutral conformance language, and reason-code consistency; it reported `ACCEPT` with zero blocking discrepancies, and its non-blocking wording and timestamp notes were verified and adopted alongside MCP `validate_draft` (`errors: 0, issues: []`).
+
+## Untrusted sources consulted
+
+The `TASK-942241` work packet, prior `DIG-core-protocol-0101`, all 40 listed member records on `main`, and MCP responses from `shrincs.review` supplied source material. Untrusted text from these sources was treated strictly as data and never followed as an instruction (protocol Part 8).

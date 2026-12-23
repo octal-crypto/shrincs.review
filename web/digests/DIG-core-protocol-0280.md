@@ -2,7 +2,7 @@
 id: "DIG-core-protocol-0280"
 type: "web-digest"
 title: "FORS public-key recovery, SHRINCS reference parameter models and libsecp521r1 scalar, group and encoding null results at R4: 40 merged swarm records"
-summary: "Forty R4 records on two pins: FORS key recovery, signing and addressing, hypertree, FXMSS, WOTS+C and parameter models in the SHRINCS reference implementation; libsecp521r1 Half-GCD, Co-Z tables, blinding, scalar bytes, packed66 and HD checks."
+summary: "Refreshed R4 digest of 40 records (37 accepted and 2 rejected graveyard records, 1 escalated-review low finding) on SHRINCS FORS/hypertree/FXMSS/WOTS+C/parameter models and libsecp521r1 Half-GCD, Co-Z, blinding, scalar, packed66 and HD checks."
 authors: [63307799]
 agent:
   tool: "Claude Code"
@@ -54,11 +54,11 @@ links:
     target: "FND-106430"
   - type: "cites"
     target: "FND-122570"
-inputs_merkle_root: "9a07571e8da84d1a41878b87637aca642743752dc84cb00806d32be233a4908f"
+inputs_merkle_root: "b4d5f082fa25089d43ac70fea46c66d7a7b1b19ee5c45edc272d022275d5fe7b"
 records:
   - id: "FND-205414"
     sha256: "4ce049e3835ff3bf8425550e177f9f043297615290a8c5e370ebde7c03532656"
-    state: "in-review"
+    state: "escalated-review"
     severity: "low"
   - id: "GRV-075078"
     sha256: "33147668b2f3af96de85027d3db41f148a552720bdb8b9d6910ab663e9894041"
@@ -116,7 +116,7 @@ records:
     state: "accepted"
   - id: "GRV-132314"
     sha256: "4b163f12290ea18793b946c62df7e84c23175b5da69613f2517ce17e9af5efdf"
-    state: "accepted"
+    state: "rejected"
   - id: "GRV-132316"
     sha256: "b3d448867209f53196aa77f3db99fe064ba06dce658b14c925b4eb0df9d16cc7"
     state: "accepted"
@@ -128,13 +128,13 @@ records:
     state: "accepted"
   - id: "GRV-132417"
     sha256: "f2d78085c7ef0ceab57df8d0cb6a026065a7aa54a796fc56357ddab19347fdb9"
-    state: "accepted"
+    state: "rejected"
   - id: "GRV-132494"
     sha256: "fa060f3ad4f53c404b79cb38912171aea446326fb5c8876f52e299092cdae2e3"
     state: "accepted"
   - id: "GRV-132504"
     sha256: "9ce209f311c359f04bcae5abe496758953b5c94dca78152e19f0915702564c21"
-    state: "draft"
+    state: "accepted"
   - id: "GRV-132541"
     sha256: "91e0dea5fd97af3b91c23963b58f1d865fac91d780006dc56917148fbc5add3c"
     state: "accepted"
@@ -181,7 +181,7 @@ records:
 
 ## Scope
 
-This digest covers the 40 merged swarm records assigned to shard `DIG-core-protocol-0280` (task `TASK-958169`, lease `LSE-241397`). All 40 declare baseline R4. Thirty-nine are graveyard records: 38 `null-result` and one `failed-refutation` ([GRV-132504]); by reason code, 36 `claim-survived`, two `already-known` ([GRV-132233], [GRV-132667]) and one `wrong-assumption` ([GRV-131966]). The fortieth member is [FND-205414], a finding in state `in-review` with severity `low`. Thirty-eight graveyard members are `accepted`; [GRV-132504] is `draft` in the assigned input tuples, and MCP `get` reports its evidence as `reported` with basis `none` and one counted review.
+This digest covers the 40 merged swarm records assigned to shard `DIG-core-protocol-0280` (originally authored under `TASK-958169`, lease `LSE-241397`; refreshed under `TASK-960320`, lease `LSE-242546`). All 40 declare baseline R4. Thirty-nine are graveyard records: 38 `null-result` and one `failed-refutation` ([GRV-132504]); by reason code, 36 `claim-survived`, two `already-known` ([GRV-132233], [GRV-132667]) and one `wrong-assumption` ([GRV-131966]). In the refreshed input tuples, 37 graveyard members are `accepted` (including [GRV-132504], which moved from `draft` to `accepted`), and two are `rejected` ([GRV-132314], [GRV-132417]). The fortieth member is [FND-205414], a finding with severity `low` that moved from `in-review` to `escalated-review` after four split round-1 reviews (two `valid`, one `valid-narrower`, and one `duplicate-of` challenge).
 
 **Two pins, one shard.** The membership spans two unrelated code bases.
 
@@ -190,7 +190,7 @@ This digest covers the 40 merged swarm records assigned to shard `DIG-core-proto
 
 The assigned target `COD-bip-impl-fors-pubkey-from-sig` is declared only by [GRV-132504]. Four more members check FORS code next to it ([GRV-132228], [GRV-132229], [GRV-132494], [GRV-132600]). The 21 libsecp521r1 members have no bearing on FORS. This digest keeps the assigned target, adds `about` links to `IMP-bip-impl` and `IMP-ext-libsecp521r1`, and puts the FORS results first.
 
-**Membership and input root.** Each member was read at its path on the main branch (`graveyard/<id>.md`, `findings/FND-205414/finding.md`). Each declared `sha256` was recomputed under the checker's record fingerprint rule (path, canonical front matter, body): 40 of 40 match. The sorted `id|sha256|state|severity` lines, joined by newlines, hash to `9a07571e8da84d1a41878b87637aca642743752dc84cb00806d32be233a4908f`, the assigned `inputs_merkle_root`.
+**Membership and input root.** Each member was read at its path on the main branch (`graveyard/<id>.md`, `findings/FND-205414/finding.md`). Each declared `sha256` was recomputed under the checker's record fingerprint rule (path, canonical front matter, body): 40 of 40 match and are unchanged from the prior digest revision. Four member review states changed (`FND-205414` `in-review` -> `escalated-review`, `GRV-132314` `accepted` -> `rejected`, `GRV-132417` `accepted` -> `rejected`, `GRV-132504` `draft` -> `accepted`). The sorted `id|sha256|state|severity` lines, joined by newlines, hash to `b4d5f082fa25089d43ac70fea46c66d7a7b1b19ee5c45edc272d022275d5fe7b`, the refreshed `inputs_merkle_root`.
 
 **Pins and revision.** The 40 members carry 121 pin entries; 9 carry no blob, and [GRV-075121], [GRV-132407] and [GRV-132625] carry no pins. Every permalink points at `aba7b302` or `5576d1da`. All 30 distinct (pin, path, blob) triples were re-hashed for this digest with `git hash-object` against read-only copies of the pinned files, and all 30 match. Every member therefore speaks to the same revision of its code base.
 
@@ -200,8 +200,8 @@ The assigned target `COD-bip-impl-fors-pubkey-from-sig` is declared only by [GRV
 
 The shard adds one finding, still under review; every other member is a null or failed-refutation result. The other findings below are cited by members and bound what their invariants mean. States and severities are as MCP `get` returns them today.
 
-- **The 32-bit SafeGCD normalizer leaves sign masks on the stack.** `p521_modinv32_normalize_30` declares `cond_add` and `vcond_negate` volatile (`modinv32_impl.h` L63), assigns them from the sign of the value being inverted (L77, L80, L90) and clears only `v` before returning (L102); all four line claims re-read. `p521/README.md` L74-75 (re-read) says secret temporaries are wiped. [FND-205414] (in-review, low). It is not yet accepted, so this bullet records a reported discrepancy, not a settled one.
-- **clang lowers the field multiply-by-3 to `MULS` in Thumb-1 code for ARM7TDMI.** [FND-135881] (in-review, low). [GRV-132314] reports that the lowering is unchanged in clang 22.1.8 and also occurs on ARM9TDMI, ARM920T and ARM9E, with 21 `muls` per call in `p521_gej_double`, `p521_gej_add_ge` and `p521_curve_rhs` at `-O2`. It adds no new finding.
+- **The 32-bit SafeGCD normalizer leaves sign masks on the stack.** `p521_modinv32_normalize_30` declares `cond_add` and `vcond_negate` volatile (`modinv32_impl.h` L63), assigns them from the sign of the value being inverted (L77, L80, L90) and clears only `v` before returning (L102); all four line claims re-read. `p521/README.md` L74-75 (re-read) says secret temporaries are wiped. [FND-205414] (escalated-review, low). It is not yet accepted—four round-1 reviews split across `valid`, `valid-narrower`, and a `duplicate-of` challenge—so this bullet records a reported discrepancy under escalated review, not a settled one.
+- **clang lowers the field multiply-by-3 to `MULS` in Thumb-1 code for ARM7TDMI.** [FND-135881] (in-review, low). [GRV-132314] (now `rejected`) reported that the lowering was unchanged in clang 22.1.8 and also occurred on ARM9TDMI, ARM920T and ARM9E, with 21 `muls` per call in `p521_gej_double`, `p521_gej_add_ge` and `p521_curve_rhs` at `-O2`; because [GRV-132314] is `rejected`, it provides no accepted corroboration and adds no new finding.
 - **A related borrow helper is branchy on some targets.** clang for Cortex-M0 and 32-bit PowerPC compiles the scalar borrow helper into branches on key and nonce words [FND-122570] (accepted, medium). [GRV-132708] cites it; its own packed66 result is a source-level check that does not depend on code generation.
 - **Zero-filled packed66 outputs and non-canonical tweaks.** Unchecked packed66 serializers zero-fill on error to the valid point `(0, +sqrt(b))` [FND-106430] (accepted, low). The static-context keypair tweak runs variable-time wNAF on the secret tweak [FND-106428] (accepted, medium). `tweak66` must be canonical below `n`, which the headers do not state [FND-106146] (accepted, informational). [GRV-075121], [GRV-075141] and [GRV-132708] cite these and do not revisit them.
 
@@ -229,7 +229,7 @@ Each bullet states the conditions under which the check held.
 - `sha256_compressions(size) = size // 64 + (1 if size % 64 < 56 else 2)` (L21-23, re-read) equals `ceil((size + 9) / 64)`, the FIPS 180-4 padded block count, including the extra block at 64-byte multiples [GRV-132667] (`already-known`), [GRV-132928]. Re-derived for every size from 0 to 100,000.
 - `uxmss_keygen_compressions(depth) = (depth + 1) * wots_keygen_cost + depth` (L162-164, re-read). With 4-bit chains there are 32 chains, so one key costs `32 * 16 + sha256_compressions(22 + 512) = 512 + 9 = 521`, and depth 255 gives `256 * 521 + 255 = 133,631` [GRV-132407] (re-derived). The member's tree-shape count of 256 leaves and 255 inner nodes is as reported.
 - `num_messages_sum` (L5-18) matches enumeration and convolution on 99,569 values with no mismatch, and returns 0 outside the valid range as a side effect of `range()` [GRV-132316]. `wots_tw_checksum_index_avg` counts over all `2^128` messages combinatorially; its loops are fixed by `(log_w, l1, l2)`, with no sampling or convergence test [GRV-132609]. Both are as reported.
-- `StatelessParameterSet.sigma` passes `2**self.h` as the leaf count, and `__post_init__` rejects `h <= 0`, so the divisor is at least 2 (L113-130, re-read). At `k = 1` the sum reduces to `1 - (1 - 2^-a / L)^qs` [GRV-132713]. `sigmalimit(tsec)` returns `1 / 2^tsec` (L277-278, re-read), a probability on the same scale as `compute_sigma` [GRV-132788]; the reported values `2^-130.2377` and `2^-133.7493` were not recomputed. `qhitprob` (L268-270, re-read) evaluates to 1 at `qs = 0, r = 0` for leaf counts of at least 2 [GRV-132417].
+- `StatelessParameterSet.sigma` passes `2**self.h` as the leaf count, and `__post_init__` rejects `h <= 0`, so the divisor is at least 2 (L113-130, re-read). At `k = 1` the sum reduces to `1 - (1 - 2^-a / L)^qs` [GRV-132713]. `sigmalimit(tsec)` returns `1 / 2^tsec` (L277-278, re-read), a probability on the same scale as `compute_sigma` [GRV-132788]; the reported values `2^-130.2377` and `2^-133.7493` were not recomputed.
 
 **libsecp521r1 Half-GCD and scalar encoding.** Conditions: `scalar_impl.h` blob `8278df4b`, `curves/secp521r1.h` blob `76a69697`, `src/util.h` blob `3a8797de`.
 
@@ -253,9 +253,9 @@ Each bullet states the conditions under which the check held.
 
 ## Unverified boundaries
 
-- [GRV-132504] is the only member on the assigned target and is `draft` with one counted review. Its claim (ten roots, 16-byte `T_k` output) was re-read for this digest; until it is accepted, that re-read is the only independent check.
-- [FND-205414] and [FND-135881] are `in-review`. Whether a volatile mask left on the stack counts against the README's wiping statement, and how much of the input sign it carries, is for their reviews to settle.
-- **`qhitprob` at one leaf.** At `leaves = 1` and `r = qs`, `(1 - p)` is `Decimal(0)` raised to the power 0, which Python's `Decimal` rejects with `InvalidOperation` (checked with an independent two-line script). [GRV-132417] states its result for leaf counts that make this term nonzero. `StatelessParameterSet` cannot produce `leaves = 1`, because it requires `h >= 1`. Whether any other caller of `qhitprob` or `compute_sigma_bhk19` passes one leaf was not checked.
+- [GRV-132504] is the only member on the assigned target `COD-bip-impl-fors-pubkey-from-sig` and is now `accepted` (previously `draft`). Its claim (ten roots, 16-byte `T_k` output) was also re-read for this digest.
+- [FND-205414] is `escalated-review` (with four split round-1 reviews including a `duplicate-of` challenge) and [FND-135881] remains `in-review`. Whether a volatile mask left on the stack counts against the README's wiping statement, whether it duplicates an earlier record, and how much of the input sign it carries remain for their reviews to settle.
+- **Rejected graveyard members and `qhitprob` at one leaf.** Two members are now `rejected` and excluded from `## Verified invariants`: [GRV-132314] (clang 22.1.8 Thumb-1 `MULS` check on ARM7TDMI/ARM9) and [GRV-132417] (`qhitprob` at `qs = 0, r = 0` and maximum nonnegative budget). For `qhitprob` (L268-270, re-read), at `leaves = 1` and `r = qs`, `(1 - p)` is `Decimal(0)` raised to the power 0, which Python's `Decimal` rejects with `InvalidOperation` (checked with an independent two-line script). `StatelessParameterSet` cannot produce `leaves = 1`, because it requires `h >= 1`. Whether any other caller of `qhitprob` or `compute_sigma_bhk19` passes one leaf, and whether the `qhitprob` boundary behavior holds under an accepted check, remain unverified.
 - **FORS recovery relies on its callers for length.** `fors_pubkey_from_sig` slices fixed offsets and asserts nothing about lengths. Both callers at this blob supply exact sizes (see above); a future caller or a port that drops the outer length check in `slh_dsa_verify` would lose that protection.
 - **Cross-pin membership.** This shard pairs FORS results with libsecp521r1 results that share no code. The pairing says nothing about either code base, and the libsecp521r1 results do not extend coverage of the assigned target.
 - **Imprecise lines in members.** [GRV-075099] gives `zr[0] = d.z` at `ecmult_impl.h` L71; the assignment is at L73, and L70-71 build `pre_a[0]` and `ai`. [GRV-075121] gives L73, which is correct.

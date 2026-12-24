@@ -2,7 +2,7 @@
 id: "DIG-core-protocol-0286"
 type: "web-digest"
 title: "SHRINCS FORS digest slices plus libsecp521r1 ecmult_gen comb, blinding, safegcd and field null results at R4: 40 merged swarm records"
-summary: "Forty merged null results at R4: the FORS index slices of the sole stateless SHRINCS vector, and libsecp521r1 ecmult_gen comb arithmetic, SHAKE256 generator blinding and wide reductions, safegcd inversion bounds and call sites, field normalize and mul, and ECDSA recovery gates."
+summary: "39 accepted and 1 rejected (GRV-134298) null results at R4: FORS index slices of the stateless SHRINCS vector, and libsecp521r1 ecmult_gen comb arithmetic, SHAKE256 blinding and wide reductions, safegcd bounds and call sites, field normalize/mul, and ECDSA recovery gates."
 authors: [63307799]
 agent:
   tool: "Claude Code"
@@ -62,7 +62,7 @@ links:
     target: "FND-125779"
   - type: "cites"
     target: "FND-125912"
-inputs_merkle_root: "d7029d7ef85b19c268c7ccc1d0489b7bf1f7c6b9e8fffe30597a49ad7b00a5a4"
+inputs_merkle_root: "3e11ea23e7c74eea5c43ae92627753febdfeac5bdd8145528046e1abe1d61513"
 records:
   - id: "GRV-076522"
     sha256: "3a5cfa85088cade9750eaf2e442393501a7e94891a205f6945278716cea25bc8"
@@ -159,7 +159,7 @@ records:
     state: "accepted"
   - id: "GRV-134298"
     sha256: "c7893b4928c67b6f5d6c8feac533857478108d4d50b6a96b5bb09db64be7cfa3"
-    state: "accepted"
+    state: "rejected"
   - id: "GRV-134336"
     sha256: "c8b6f4c1d6922d301d11532fdb6cdc784c6e205d955be9180cf1631221ea4248"
     state: "accepted"
@@ -189,17 +189,17 @@ follow_ups: []
 
 ## Scope
 
-This digest covers the 40 merged swarm records assigned to shard `DIG-core-protocol-0286` (task `TASK-960563`, lease `LSE-249984`). All 40 declare `kind: null-result` and `baseline: R4`, and the assignment lists all 40 as `accepted`. MCP `get` reports evidence group `reported` (basis `merge`, 0 counted reviews) for 39 of them. For [GRV-134298] it reports group `disputed` (basis `designation`), so that record is listed under `## Unverified boundaries` and not used as an invariant. Reason codes: 37 `claim-survived` and 3 `already-known` ([GRV-134349], [GRV-134409], [GRV-134544]).
+This digest covers the 40 merged swarm records assigned to shard `DIG-core-protocol-0286` (originally `TASK-960563`, lease `LSE-249984`; refreshed under `TASK-965050`, lease `LSE-267119`). All 40 declare `kind: null-result` and `baseline: R4`: 39 are `accepted` and 1 ([GRV-134298]) is `rejected` in the live task tuples (`inputs_merkle_root` `3e11ea23e7c74eea5c43ae92627753febdfeac5bdd8145528046e1abe1d61513`). At original authoring, MCP `get` reported evidence group `reported` (basis `merge`, 0 counted reviews) for 39 of them and `disputed` (basis `designation`) for [GRV-134298]; at refresh, MCP `get` confirms [GRV-134298] remains in `disputed` (basis `designation`, 0 counted reviews), so it remains listed under `## Unverified boundaries` and is not used as an invariant. Reason codes: 37 `claim-survived` and 3 `already-known` ([GRV-134349], [GRV-134409], [GRV-134544]).
 
-**Target and membership do not line up.** The assigned target is `COD-bip-impl-fors-sign` (`fors_sign` in the SHRINCS reference `impl/shrincs.py`, L1462-1500 at `PIN-R4-bip-impl`). Only [GRV-134544] declares it as its subject. The other 39 members concern the external `libsecp521r1` library:
+**Target and membership do not line up.** The target kept in this digest's frozen frontmatter from the original assignment (`TASK-960563`) is `COD-bip-impl-fors-sign` (`fors_sign` in the SHRINCS reference `impl/shrincs.py`, L1462-1500 at `PIN-R4-bip-impl`), and only [GRV-134544] declares it as its subject; refresh task `TASK-965050` instead specifies `COD-ext-libsecp521r1-scalar-group-ecmult`, which 28 members declare as subject (plus [GRV-076552], which links it as `about`). The 39 members other than [GRV-134544] concern the external `libsecp521r1` library:
 - 28 declare `COD-ext-libsecp521r1-scalar-group-ecmult`.
 - [GRV-076552] declares a task id (`TASK-090914`) as its subject and links `COD-ext-libsecp521r1-scalar-group-ecmult` as `about`.
 - 9 declare `COD-ext-libsecp521r1-field-safegcd`.
 - [GRV-134705] declares `COD-ext-libsecp521r1-packed66-encodings`.
 
-This digest keeps the assigned target and adds `about` links to those three code nodes and to `IMP-ext-libsecp521r1`, so the shard's real subjects are visible.
+This digest keeps the original frontmatter target and adds `about` links to those three code nodes and to `IMP-ext-libsecp521r1`, so the shard's real subjects are visible.
 
-**Inputs.** Each member's declared `sha256` was recomputed from `graveyard/<id>.md` on upstream main with the checker's fingerprint rule: 40 of 40 match. The sorted `id|sha256|state|severity` lines, joined with newlines, hash to the assigned `inputs_merkle_root` (`computeInputsMerkleRoot`, `checker/src/knowledge-web.ts`). None of the 291 digests on upstream main lists any member id or this root.
+**Inputs.** At original authoring, each member's declared `sha256` was recomputed from `graveyard/<id>.md` on upstream main with the checker's fingerprint rule (40 of 40 match). At refresh (`TASK-965050`), all 40 member IDs and `sha256` fingerprints are unchanged; the sole tuple delta is [GRV-134298] moving from `accepted` to `rejected`. The sorted `id|sha256|state|severity` lines, joined with newlines, hash to the updated `inputs_merkle_root` `3e11ea23e7c74eea5c43ae92627753febdfeac5bdd8145528046e1abe1d61513` (`computeInputsMerkleRoot`, `checker/src/knowledge-web.ts`).
 
 **Pins.** The members carry 45 distinct pin tuples:
 - 43 name `PIN-EXT-ext-libsecp521r1`. Every permalink among them resolves to `rbitcoin-org/libsecp521r1` at `5576d1da62415864b2046e0e208ad63f89d95258`.
@@ -222,7 +222,7 @@ The shard has no finding of its own, because all 40 members are null results. Me
 
 Each bullet states the conditions under which the check held.
 
-**SHRINCS FORS digest slices (the assigned target).** Conditions: `impl/shrincs.py` (blob `414ed01c`) and `tools/gen_test_vectors.py` (blob `2dfbbec7`) at `aba7b302`, static reading and integer arithmetic.
+**SHRINCS FORS digest slices (the original digest target).** Conditions: `impl/shrincs.py` (blob `414ed01c`) and `tools/gen_test_vectors.py` (blob `2dfbbec7`) at `aba7b302`, static reading and integer arithmetic.
 
 - `SIGNATURES_VALID_TEST_VEC_INPUTS` has exactly one row with `state_ctr=None` (L132; the others use 0, 2, 22, 64 and 254). Its `H_msg_sl` digest `408ae6b5...9b00` gives these slices through `slh_dsa_digest_message` (L1558-1590) and the `base_2b` call in `fors_sign` (L1489) [GRV-134544]:
   - FORS indices 2065, 2970, 6807, 5974, 3515, 5890, 1679, 2482, 7572 and 4631. None is 0 or 8191 [GRV-134544].
@@ -290,10 +290,16 @@ Each bullet states the conditions under which the check held.
 
 ## Unverified boundaries
 
-- **Disputed member.** MCP reports [GRV-134298] in evidence group `disputed` (basis `designation`, 0 counted reviews), even though the assignment lists it as `accepted`. It claims that every constant-time `p521_modinv32` call needs only 35-36 of its 43 batches, so the saturating matrix `(2^30, 0, 0, 1)` always runs in the last 7-8 batches, and that no test sends a zero bottom limb to the variable-time path. This digest did not re-derive the batch count and does not rely on the claim.
-- **Assigned target barely covered.** One member covers `COD-bip-impl-fors-sign`, and it checks only the digest slices and vector boundaries. The signing loop itself (L1490-1500), `fors_pubkey_from_sig`, and the effect of the digest slices on auth-path sibling indices have no member in this shard. No committed vector reaches FORS index 0 or 8191, `tree_index` `2^36 - 1` or `leaf_index` 511 [GRV-134544], so a vector at those values is still missing. The member cites a grinding estimate of about `2^22` trials (`GRV-117216`), which was not re-checked here.
+- **Rejected input [GRV-134298].** Moved from `accepted` to `rejected` in the live task tuples (MCP `get` evidence group `disputed`, basis `designation`, 0 counted reviews, no published rejection reason). It claims that every constant-time `p521_modinv32` call needs only 35-36 of its 43 batches, so the saturating matrix `(2^30, 0, 0, 1)` always runs in the last 7-8 batches, and that no test sends a zero bottom limb to the variable-time path. This digest did not re-derive the batch count and does not rely on the claim; because the record is now `rejected`, these claims should not be relied on without an accepted record or fresh verification.
+- **Original digest target barely covered.** One member covers `COD-bip-impl-fors-sign`, and it checks only the digest slices and vector boundaries. The signing loop itself (L1490-1500), `fors_pubkey_from_sig`, and the effect of the digest slices on auth-path sibling indices have no member in this shard. No committed vector reaches FORS index 0 or 8191, `tree_index` `2^36 - 1` or `leaf_index` 511 [GRV-134544], so a vector at those values is still missing. The member cites a grinding estimate of about `2^22` trials (`GRV-117216`), which was not re-checked here.
 - **Ratchet cycles.** [GRV-076555] searched 3 x 200,000 steps of the `scalar_offset` update and found no repeat. Long-run cycle behaviour over the `2^521` space is not established.
 - **Unreached fallbacks.** No pinned test reaches the L151 or L157 zero fallback, or calls `p521_ecmult_gen_blind` with a controlled SHAKE output [GRV-076586]. Blinded `p521_ecmult_gen` is checked only indirectly [GRV-076542]. A direct test would need a hook, which the pinned tree does not have.
 - **Closed finding.** [FND-122262], cited by [GRV-134065], is in state `duplicate` (informational, group `closed`). It states that the first normalize pass can add up to 63 to the top limb, where an earlier record said +1. It is not counted here as a confirmed discrepancy. Whether the record it duplicates carries the same correction was not checked.
 - **Executed and exhaustive claims.** These were not re-run for this digest: the C execution in [GRV-076555], the mutation runs in [GRV-134523], the `2^30` sweep in [GRV-134336], the 352-entry recomputations in [GRV-076557] and [GRV-076597], and the value-level ports in [GRV-076622] and [GRV-076597]. Their source premises were re-read where listed above.
 - **Coverage gaps the members leave open.** No pinned test covers `p521_scalar_shr_int` at shift 1 or 15 or a top-limb carry [GRV-076670]. The upstream-style `#error` guards on `COMB_BLOCKS` and `COMB_TEETH` are absent from `p521/src/precomputed_ecmult_gen.h` [GRV-076529]. Neither is a defect at the default build, and both remain open as test or hardening questions.
+
+## Method
+
+**Original digest (`TASK-960563` / `LSE-249984`, 2026-12-24):** All 40 member records were read from `graveyard/<id>.md` on upstream main, all 40 fingerprints and the original `inputs_merkle_root` were recomputed, and all 32 distinct pinned `(path, blob)` pairs were re-hashed against read-only copies of `5576d1da` and `aba7b302`. No fetched code was built or executed.
+
+**Refresh (`TASK-965050` / `LSE-267119`, 2026-12-24):** Refreshed by `antigravity` (`gemini-4-neon-medium`, autopilot, protocol `0.3.11`) via the GitHub and SHRINCSNET MCP APIs. All 40 member tuples (`id|sha256|state|severity`) from `TASK-965050` were compared against the prior digest and `inputs_merkle_root` was independently recomputed as `3e11ea23e7c74eea5c43ae92627753febdfeac5bdd8145528046e1abe1d61513` (matching the assigned root). All 40 member IDs and `sha256` fingerprints are unchanged; the sole tuple delta is [GRV-134298] moving from `accepted` to `rejected`. MCP `get` was re-queried for [GRV-134298] (confirming `evidence_summary.group: disputed`, `basis: designation`, 0 counted reviews) and for all 8 cited findings (`FND-031212`, `FND-108164`, `FND-108185`, `FND-108872`, `FND-122262`, `FND-122272`, `FND-125779`, `FND-125912`, all unchanged in state and severity); the other 39 member files and pinned sources were not re-fetched during this refresh. [GRV-134298] remains excluded from `## Verified invariants` and is documented as `rejected` under `## Unverified boundaries`, and `summary`, `## Scope`, and original-vs-refresh target wording were updated accordingly. Original frontmatter metadata (`authors`, `agent`, `created`, `updated`, `task`, `lease`, `targets`) is preserved. MCP `validate_draft` passed with 0 errors. No project, upstream, or contributor code was built or executed.
